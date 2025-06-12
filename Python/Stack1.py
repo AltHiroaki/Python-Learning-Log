@@ -1,26 +1,30 @@
 def isEmpty():
-    if cur == 0:
-        print('スタックは空です！')
-        return True
-    return False
+	if cur == 0:
+		print('スタックは空です！')
+		return True
+	return False
+
 
 def push(x):
-    global cur
-    if cur == len(stack):
-        print('これ以上要素を追加できません！')
-        return
-    stack[cur] = x
-    cur += 1
+	global cur
+	if cur == len(stack):
+		print('これ以上要素を追加できません！')
+		return
+	stack[cur] = x
+	cur += 1
+
 
 def pop():
-    global cur
-    if isEmpty():
-        return
-    cur -= 1
-    return stack[cur]
+	global cur
+	if isEmpty():
+		return
+	cur -= 1
+	return stack[cur]
+
 
 def show():
-    print(stack[:cur])
+	print(stack[:cur])
+
 
 # テストコード
 

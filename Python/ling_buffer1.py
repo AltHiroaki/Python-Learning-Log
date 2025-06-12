@@ -1,40 +1,44 @@
 def isEmpty():
-    if head == tail:
-        print('キューは空やで！')
-        return True
-    return False
+	if head == tail:
+		print('キューは空やで！')
+		return True
+	return False
+
 
 def push(x):
-    global tail
-    next_tail = (tail + 1) % len(queue)
-    if next_tail==head:
-        print('満杯じゃない？')
-        return
-    queue[tail] = x
-    tail=next_tail
-    if tail==len(queue):
-        tail=0
+	global tail
+	next_tail = (tail + 1) % len(queue)
+	if next_tail == head:
+		print('満杯じゃない？')
+		return
+	queue[tail] = x
+	tail = next_tail
+	if tail == len(queue):
+		tail = 0
+
 
 def pop():
-    global head
+	global head
 
-    if isEmpty():
-        return
-    head_val=queue[head]
-    head+=1
-    if head==len(queue):
-        tmp=queue[head-1]
-        head=0
-        return tmp
+	if isEmpty():
+		return
+	head_val = queue[head]
+	head += 1
+	if head == len(queue):
+		tmp = queue[head - 1]
+		head = 0
+		return tmp
 
-    return head_val
+	return head_val
+
 
 def show():
-    if head < tail:
-        print(queue[head:tail])
-    if head > tail:
-        print(queue[head:len(queue)])
-        print(queue[0:tail])
+	if head < tail:
+		print(queue[head:tail])
+	if head > tail:
+		print(queue[head:len(queue)])
+		print(queue[0:tail])
+
 
 # テストコード
 
