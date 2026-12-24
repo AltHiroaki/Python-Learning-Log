@@ -16,6 +16,9 @@ def listappend(n, v):
 			print('リストの長さが n よりも小さいため，操作を実行できません')
 			return
 		cur = cur[1]  # 次の場所へ移動
+	if cur is None:
+		print('リストの長さが n よりも小さいため，操作を実行できません')
+		return
 	tmp = [v, cur[1]]  # 入れる値を入力、そして次の連結先へのアドレスを移す
 	cur[1] = tmp  # ここで挿入
 	print('リストの %i 番目に %i を追加しました' % (n, v))
@@ -30,13 +33,13 @@ def listrm(n):
 				print('リストの長さが n よりも小さいため，操作を実行できません')
 				return
 			cur = cur[1]  # 次の場所へ移動
-		if cur[1] is None:
+		if cur is None or cur[1] is None:
 			print('削除先が見当たりません。')
 			return
 		tmp1 = cur[1]
 		tmp2 = tmp1[1]
 		cur[1] = tmp2
-		print("%d番目の項目を削除しました。", n)
+		print("%d番目の項目を削除しました。" % n)
 	else:
 		if head[1] is None:
 			print('リストが空のため，削除できません')

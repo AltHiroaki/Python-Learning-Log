@@ -51,7 +51,8 @@ for i in range(len(q)):
 		count -= 1
 		a = pop()
 
-if stack[0] != 0:
+# 閉じられていない ( が残っていれば不整合
+if cur != 0:
 	flag = False
 
 # 括弧列が整合しているか判定

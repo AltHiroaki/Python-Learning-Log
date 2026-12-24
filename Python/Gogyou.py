@@ -9,8 +9,7 @@ def push(x):
 	global tail
 	next_tail = (tail + 1) % len(queue)
 	if next_tail == head:
-		print('満杯じゃない？')
-		return
+		pop()  # 満杯なら一番古い行を捨てる
 	queue[tail] = x
 	tail = next_tail
 	if tail == len(queue):
@@ -33,24 +32,12 @@ def pop():
 
 
 def show():
-	if head < tail:
-		if tail - head < 5:
-			print("5行すら無理やん")
-			return
-		count = head - tail + 5
-		print(queue[head - count:tail])
-	if head > tail:
-		if (len(queue) - head) + tail < 5:
-			print("5行すら無理やん")
-			return
-		if tail < 5:
-			count = 5 - tail
-			print(queue[head + count:len(queue)])
-			print(queue[0:tail])
-			return
-		count = tail - 5
-		print(queue[head:len(queue)])
-		print(queue[count:tail])
+	count = (tail - head) % len(queue)
+	if count < 5:
+		print("5行すら無理やん")
+		return
+	for i in range(count - 5, count):
+		print(queue[(head + i) % len(queue)])
 
 
 queue = [0 for i in range(10)]
