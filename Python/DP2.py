@@ -13,10 +13,9 @@ def dp(numbers, W):
 				highest = 0
 				a = memo[i - 1][s]
 				b = memo[i - 1][s - w] + w
-				for k in range(1, N + 1):
-					if k * w > s:
-						break
-					c = memo[i - k][s - k * w] + w * k
+				# 同じ荷物を k 個使う場合（k * w が s を超えない範囲）
+				for k in range(1, s // w + 1):
+					c = memo[i - 1][s - k * w] + w * k
 					if c > highest:
 						highest = c
 				memo[i][s] = max(a, b, highest)
